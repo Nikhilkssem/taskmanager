@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div class="row mb-3">
+    <div class="col">Total: {{ total }}</div>
+    <div class="col text-success">Done: {{ completed }}</div>
+    <div class="col text-warning">Pending: {{ pending }}</div>
+</div>
+
+<a href="/create-task/" class="btn btn-primary mb-3">+ Add Task</a>
+<a href="/upload-csv/" class="btn btn-secondary mb-3">Upload CSV</a>
+<h4>All Tasks</h4>
+{% for task in tasks %}
+<div class="card mb-2 p-2
+    {% if task.status == 'Done' %}border-success
+    {% elif task.status == 'Pending' %}border-warning
+    {% endif %}
+">
+    <b>{{ task.title }}</b><br>
+    Status: {{ task.status }} <br>
+    Due: {{ task.due_date }}
+</div>
+{% endfor %}
+
+<h4 class="text-danger mt-4">Overdue Tasks</h4>
+
+{% for task in overdue_tasks %}
+<div class="card mb-2 p-2 border-danger">
+    {{ task.title }} - {{ task.due_date }}
+</div>
+{% empty %}
+<p>No overdue tasks </p>
+{% endfor %}
+
+{% endblock %}

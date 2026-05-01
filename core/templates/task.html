@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Create Task</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input name="title" class="form-control mb-2" placeholder="Task title">
+
+    <select name="project" class="form-control mb-2">
+        {% for p in projects %}
+        <option value="{{ p.id }}">{{ p.name }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="user" class="form-control mb-2">
+        {% for u in users %}
+        <option value="{{ u.id }}">{{ u.username }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="status" class="form-control mb-2">
+        <option>Pending</option>
+        <option>In Progress</option>
+        <option>Done</option>
+    </select>
+
+    <input type="date" name="due_date" class="form-control mb-2">
+
+    <button class="btn btn-primary">Create Task</button>
+
+</form>
+
+{% endblock %}
